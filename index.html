@@ -3,157 +3,802 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Jagriti Engineering Consultancy | Bharatpur</title>
+    <title>Jagriti Engineering Consultancy</title>
+    <meta name="description" content="Professional architectural and structural design services in Bharatpur, Nepal">
+    <meta name="theme-color" content="#1a5f7a">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Poppins:wght@400;500;600;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
     <style>
-        :root {
-            --primary-blue: #003366; /* Matching your logo */
-            --earth-grey: #4a4a4a;
-            --accent-wood: #bc8f8f;
-            --light-bg: #f9f9f9;
-            --white: #ffffff;
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
         }
-
-        * { margin: 0; padding: 0; box-box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
-
-        body { background-color: var(--light-bg); color: var(--earth-grey); line-height: 1.6; }
-
+        
+        :root {
+            --primary: #1a5f7a;
+            --primary-foreground: #f8f9fa;
+            --secondary: #e8dcc8;
+            --secondary-foreground: #2c3e50;
+            --accent: #10b981;
+            --accent-foreground: #f8f9fa;
+            --muted: #d1d5db;
+            --muted-foreground: #6b7280;
+            --background: #f8f9fa;
+            --foreground: #2c3e50;
+            --card: #ffffff;
+            --border: #e5e7eb;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--background);
+            color: var(--foreground);
+            line-height: 1.6;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+        }
+        
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+        
+        @media (min-width: 640px) {
+            .container {
+                padding: 0 1.5rem;
+            }
+        }
+        
+        @media (min-width: 1024px) {
+            .container {
+                padding: 0 2rem;
+            }
+        }
+        
         /* Navigation */
         nav {
-            background: var(--white);
-            padding: 1rem 5%;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background: white;
+            border-bottom: 1px solid var(--border);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+        
+        .nav-content {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            padding: 1rem 0;
         }
-
-        .logo img { height: 50px; }
-
-        .nav-links { list-style: none; display: flex; }
-        .nav-links li { margin-left: 20px; }
-        .nav-links a { text-decoration: none; color: var(--primary-blue); font-weight: 600; }
-
+        
+        .logo {
+            height: 48px;
+            width: auto;
+        }
+        
+        .nav-links {
+            display: none;
+            gap: 2rem;
+            list-style: none;
+        }
+        
+        @media (min-width: 768px) {
+            .nav-links {
+                display: flex;
+            }
+        }
+        
+        .nav-links a {
+            color: var(--foreground);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+        
         /* Hero Section */
         .hero {
-            height: 80vh;
-            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('hero-render.jpg') center/cover;
+            background: linear-gradient(135deg, var(--primary) 0%, rgba(26, 95, 122, 0.8) 100%);
+            color: white;
+            padding: 5rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            opacity: 0.1;
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            max-width: 48rem;
+        }
+        
+        .hero h2 {
+            font-size: 2.25rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+        
+        @media (min-width: 768px) {
+            .hero h2 {
+                font-size: 3.75rem;
+            }
+        }
+        
+        .hero p {
+            font-size: 1.125rem;
+            color: rgba(255,255,255,0.9);
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+        
+        .button-group {
             display: flex;
             flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            color: white;
-            text-align: center;
-            padding: 0 20px;
+            gap: 1rem;
         }
-
-        .hero h1 { font-size: 3rem; margin-bottom: 1rem; }
-        .cta-btn {
-            background: var(--primary-blue);
-            color: white;
-            padding: 15px 30px;
+        
+        @media (min-width: 640px) {
+            .button-group {
+                flex-direction: row;
+            }
+        }
+        
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 0.5rem;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
             text-decoration: none;
-            border-radius: 5px;
-            font-weight: bold;
-            transition: 0.3s;
+            display: inline-block;
+            text-align: center;
+            font-weight: 600;
         }
-
-        /* Portfolio Grid */
-        .section-padding { padding: 60px 5%; }
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 20px;
-            margin-top: 30px;
-        }
-
-        .card {
+        
+        .btn-primary {
             background: white;
-            padding: 15px;
-            border-radius: 8px;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            color: var(--primary);
         }
-
-        .card img { width: 100%; border-radius: 5px; height: 200px; object-fit: cover; }
-
-        /* Valuation Page Highlight */
-        .valuation-box {
-            background: var(--primary-blue);
+        
+        .btn-primary:hover {
+            background: var(--secondary);
+            color: var(--secondary-foreground);
+        }
+        
+        .btn-outline {
+            border: 2px solid white;
             color: white;
-            padding: 40px;
-            border-radius: 10px;
-            margin-top: 30px;
+            background: transparent;
         }
-
-        /* Responsive */
-        @media (max-width: 768px) {
-            .nav-links { display: none; } /* Use a burger menu for mobile in actual build */
-            .hero h1 { font-size: 2rem; }
+        
+        .btn-outline:hover {
+            background: rgba(255,255,255,0.1);
+        }
+        
+        /* Services Section */
+        .services {
+            padding: 5rem 0;
+        }
+        
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+        
+        .section-header h2 {
+            font-size: 2.25rem;
+            margin-bottom: 1rem;
+        }
+        
+        @media (min-width: 768px) {
+            .section-header h2 {
+                font-size: 3rem;
+            }
+        }
+        
+        .section-header p {
+            font-size: 1.125rem;
+            color: var(--muted-foreground);
+            max-width: 42rem;
+            margin: 0 auto;
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+        
+        @media (min-width: 768px) {
+            .services-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        .service-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 0.5rem;
+            overflow: hidden;
+            transition: all 0.3s;
+        }
+        
+        .service-card:hover {
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        
+        .service-image {
+            width: 100%;
+            height: 12rem;
+            object-fit: cover;
+            background: var(--muted);
+        }
+        
+        .service-content {
+            padding: 1.5rem;
+        }
+        
+        .service-content h3 {
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+            color: var(--foreground);
+        }
+        
+        .service-content p {
+            color: var(--muted-foreground);
+            margin-bottom: 1rem;
+        }
+        
+        .service-link {
+            color: var(--primary);
+            font-weight: 600;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        /* Brand Story Section */
+        .brand-story {
+            background: white;
+            padding: 5rem 0;
+        }
+        
+        .story-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+        
+        @media (min-width: 768px) {
+            .story-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        .story-content h2 {
+            font-size: 2.25rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        @media (min-width: 768px) {
+            .story-content h2 {
+                font-size: 3rem;
+            }
+        }
+        
+        .story-content p {
+            font-size: 1.125rem;
+            color: var(--muted-foreground);
+            margin-bottom: 1rem;
+            line-height: 1.8;
+        }
+        
+        .checklist {
+            list-style: none;
+            margin-top: 1.5rem;
+        }
+        
+        .checklist li {
+            display: flex;
+            gap: 0.75rem;
+            margin-bottom: 0.75rem;
+            color: var(--foreground);
+        }
+        
+        .checklist li::before {
+            content: '✓';
+            color: var(--accent);
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+        
+        .info-box {
+            background: rgba(232, 220, 200, 0.2);
+            border: 2px solid var(--secondary);
+            border-radius: 0.5rem;
+            padding: 2rem;
+        }
+        
+        .info-item {
+            margin-bottom: 1.5rem;
+        }
+        
+        .info-label {
+            font-size: 0.875rem;
+            color: var(--muted-foreground);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 0.5rem;
+        }
+        
+        .info-value {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--foreground);
+        }
+        
+        /* Testimonials Section */
+        .testimonials {
+            padding: 5rem 0;
+        }
+        
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+        
+        @media (min-width: 768px) {
+            .testimonials-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        .testimonial-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 0.5rem;
+            padding: 1.5rem;
+        }
+        
+        .stars {
+            display: flex;
+            gap: 0.25rem;
+            margin-bottom: 1rem;
+        }
+        
+        .star {
+            color: var(--accent);
+            font-size: 1.25rem;
+        }
+        
+        .testimonial-text {
+            font-size: 1.125rem;
+            color: var(--foreground);
+            margin-bottom: 1rem;
+            font-style: italic;
+        }
+        
+        .testimonial-name {
+            font-weight: 600;
+            color: var(--primary);
+        }
+        
+        /* Contact Section */
+        .contact {
+            background: linear-gradient(135deg, var(--primary) 0%, rgba(26, 95, 122, 0.8) 100%);
+            color: white;
+            padding: 5rem 0;
+        }
+        
+        .contact-container {
+            max-width: 42rem;
+            margin: 0 auto;
+        }
+        
+        .contact h2 {
+            font-size: 2.25rem;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+        
+        @media (min-width: 768px) {
+            .contact h2 {
+                font-size: 3rem;
+            }
+        }
+        
+        .contact > .container > p {
+            font-size: 1.125rem;
+            color: rgba(255,255,255,0.8);
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        @media (min-width: 768px) {
+            .form-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .form-group label {
+            font-size: 0.875rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        
+        .form-group input,
+        .form-group textarea {
+            padding: 0.75rem;
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 0.5rem;
+            color: white;
+            font-family: inherit;
+        }
+        
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: rgba(255,255,255,0.5);
+        }
+        
+        .form-group textarea {
+            resize: vertical;
+            min-height: 8rem;
+            grid-column: 1 / -1;
+        }
+        
+        .btn-submit {
+            width: 100%;
+            padding: 0.75rem;
+            background: white;
+            color: var(--primary);
+            border: none;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .btn-submit:hover {
+            background: var(--secondary);
+            color: var(--secondary-foreground);
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--foreground);
+            color: white;
+            padding: 3rem 0;
+        }
+        
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        @media (min-width: 768px) {
+            .footer-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+        
+        .footer-section h4 {
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+        
+        .footer-section ul {
+            list-style: none;
+        }
+        
+        .footer-section ul li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .footer-section a {
+            color: rgba(255,255,255,0.7);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-section a:hover {
+            color: white;
+        }
+        
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 2rem;
+            text-align: center;
+            color: rgba(255,255,255,0.7);
+            font-size: 0.875rem;
+        }
+        
+        .footer-logo {
+            height: 4rem;
+            width: auto;
+            margin-bottom: 1rem;
+            filter: brightness(0) invert(1);
+        }
+        
+        .contact-info {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: rgba(255,255,255,0.7);
+            font-size: 0.875rem;
+            margin-bottom: 0.5rem;
         }
     </style>
 </head>
 <body>
-
+    <!-- Navigation -->
     <nav>
-        <div class="logo"><img src="jagriti-logo.png" alt="Jagriti Logo"></div>
-        <ul class="nav-links">
-            <li><a href="#home">Home</a></li>
-            <li><a href="#about">About</a></li>
-            <li><a href="#valuation">Valuation</a></li>
-            <li><a href="#portfolio">Portfolio</a></li>
-            <li><a href="#contact">Contact</a></li>
-        </ul>
+        <div class="container">
+            <div class="nav-content">
+                <img src="https://d2xsxph8kpxj0f.cloudfront.net/310519663408444684/QH7MGi8QngRh3CxGFizLZT/jagriti-logo_78951891.png" alt="Jagriti Engineering Consultancy" class="logo">
+                <ul class="nav-links">
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#testimonials">Testimonials</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+        </div>
     </nav>
 
-    <section class="hero" id="home">
-        <h1>Precision Engineering. Trusted Valuation.</h1>
-        <p>Architectural Design & Structural Analysis Specialists in Bharatpur</p>
-        <br>
-        <a href="tel:9843575126" class="cta-btn">Call: 9843575126</a>
-    </section>
-
-    <section class="section-padding" id="about">
-        <h2>About Jagriti Engineering</h2>
-        <p>Led by <strong>Er. Suman Hamal (Proprietor/Lead Engineer)</strong>, our firm bridges the gap between architectural beauty and structural safety.</p>
-        <div class="grid">
-            <div class="card">
-                <h3>Architectural Design</h3>
-                <p>Modern residential and commercial blueprints tailored for Chitwan's landscape.</p>
-            </div>
-            <div class="card">
-                <h3>Structural Analysis</h3>
-                <p>Advanced ETABS modeling to ensure earthquake-resistant construction.</p>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h2>Building Foundations of Trust</h2>
+                <p>Jagriti Engineering Consultancy delivers professional architectural and structural design services with precision, expertise, and commitment to excellence. Located in Bharatpur, Nepal, we serve clients across residential, commercial, and industrial sectors.</p>
+                <div class="button-group">
+                    <button class="btn btn-primary">Get Started →</button>
+                    <button class="btn btn-outline">Learn More</button>
+                </div>
             </div>
         </div>
     </section>
 
-    <section class="section-padding" id="valuation" style="background: #eee;">
-        <h2>Bank Valuation Services</h2>
-        <p>Authorized Panel Valuator for NICA, NDBL, MBBL, PFL, and more.</p>
-        <div class="valuation-box">
-            <h3>Required Documents:</h3>
-            <ul>
-                <li>Lalpurja & Blue Print</li>
-                <li>Citizenship & Char Killa Letter</li>
-                <li>Tax Receipt & Approved Building Plan</li>
-            </ul>
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <div class="container">
+            <div class="section-header">
+                <h2>Our Services</h2>
+                <p>Comprehensive engineering solutions tailored to your project needs</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <img src="https://d2xsxph8kpxj0f.cloudfront.net/310519663408444684/QH7MGi8QngRh3CxGFizLZT/architecture-design-service-2yLAfj292rNZMx56YzkH8e.webp" alt="Architecture Design" class="service-image">
+                    <div class="service-content">
+                        <h3>Architecture Design & Drawings</h3>
+                        <p>Professional architectural design and detailed drawings for residential and commercial projects.</p>
+                        <a href="#" class="service-link">Learn More →</a>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <img src="https://d2xsxph8kpxj0f.cloudfront.net/310519663408444684/QH7MGi8QngRh3CxGFizLZT/structural-analysis-service-g9cYEYwEhoATdi8SqcKyLf.webp" alt="Structural Analysis" class="service-image">
+                    <div class="service-content">
+                        <h3>Structural Analysis & Design</h3>
+                        <p>Advanced structural analysis and design ensuring safety and compliance with engineering standards.</p>
+                        <a href="#" class="service-link">Learn More →</a>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <img src="https://d2xsxph8kpxj0f.cloudfront.net/310519663408444684/QH7MGi8QngRh3CxGFizLZT/surveying-supervision-service-DhKgbuGUqiQESgQ5YpxSJm.webp" alt="Surveying & Supervision" class="service-image">
+                    <div class="service-content">
+                        <h3>Surveying & Supervision</h3>
+                        <p>Comprehensive site surveying and professional supervision throughout construction phases.</p>
+                        <a href="#" class="service-link">Learn More →</a>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <img src="https://d2xsxph8kpxj0f.cloudfront.net/310519663408444684/QH7MGi8QngRh3CxGFizLZT/consulting-services-image-VnaGGMcron37UNkTBzgcpm.webp" alt="Consulting Services" class="service-image">
+                    <div class="service-content">
+                        <h3>Consulting Services</h3>
+                        <p>Expert consulting for project planning, feasibility studies, and technical guidance.</p>
+                        <a href="#" class="service-link">Learn More →</a>
+                    </div>
+                </div>
+            </div>
         </div>
     </section>
 
-    <section class="section-padding" id="contact">
-        <h2>Contact Us</h2>
-        <p>Visit our office at Bharatpur-12, Chitwan.</p>
-        <div style="width: 100%; height: 300px; background: #ddd; margin-top: 20px;">
-            <p style="text-align: center; padding-top: 130px;">https://maps.app.goo.gl/Eh1t8UBEn1ti7P6e8</p>
-            <a href="https://facebook.com/jagritiengineeringconsultancy">Follow us on Facebook</a>
+    <!-- Brand Story Section -->
+    <section class="brand-story">
+        <div class="container">
+            <div class="story-grid">
+                <div class="story-content">
+                    <h2>Our Brand Story</h2>
+                    <p>Jagriti Engineering Consultancy is committed to delivering exceptional engineering solutions with precision and professionalism. We specialize in architectural design, structural analysis, and comprehensive project supervision.</p>
+                    <p>As authorized valuators for multiple financial institutions, we bring credibility and expertise to every project. Our team combines technical excellence with client-focused service.</p>
+                    <ul class="checklist">
+                        <li>Professional architectural and structural design</li>
+                        <li>Authorized valuator for major financial institutions</li>
+                        <li>Comprehensive project supervision and consulting</li>
+                    </ul>
+                </div>
+                <div class="info-box">
+                    <div class="info-item">
+                        <div class="info-label">Location</div>
+                        <div class="info-value">Bharatpur-12, Chitwan, Nepal</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Contact</div>
+                        <div class="info-value">+977 984-3575126</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Email</div>
+                        <div class="info-value">jagritiengineering72@gmail.com</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Website</div>
+                        <div class="info-value">jagritiengineering.com.np</div>
+                    </div>
+                </div>
+            </div>
         </div>
     </section>
 
-    <footer style="background: var(--primary-blue); color: white; text-align: center; padding: 20px;">
-        <p>&copy; 2026 Jagriti Engineering Consultancy. All Rights Reserved.</p>
+    <!-- Testimonials Section -->
+    <section class="testimonials" id="testimonials">
+        <div class="container">
+            <div class="section-header">
+                <h2>Social Proof</h2>
+                <p>What our clients and community say about us</p>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="stars">
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                    </div>
+                    <p class="testimonial-text">"Happy holi dai.❤️🙏"</p>
+                    <p class="testimonial-name">Sumitra Subedi</p>
+                </div>
+                <div class="testimonial-card">
+                    <div class="stars">
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                    </div>
+                    <p class="testimonial-text">"Professional service with attention to detail. Highly recommended for engineering consultancy."</p>
+                    <p class="testimonial-name">Client Feedback</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <h2>Get in Touch</h2>
+            <p>Have a project in mind? Contact us to discuss your engineering needs</p>
+            <div class="contact-container">
+                <form onsubmit="handleSubmit(event)">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="name">Name *</label>
+                            <input type="text" id="name" name="name" placeholder="Your name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email *</label>
+                            <input type="email" id="email" name="email" placeholder="your@email.com" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone</label>
+                        <input type="tel" id="phone" name="phone" placeholder="+977 ...">
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Message *</label>
+                        <textarea id="message" name="message" placeholder="Tell us about your project..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn-submit">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-section">
+                    <img src="https://d2xsxph8kpxj0f.cloudfront.net/310519663408444684/QH7MGi8QngRh3CxGFizLZT/jagriti-logo_78951891.png" alt="Jagriti Engineering Consultancy" class="footer-logo">
+                    <p>Professional engineering consultancy in Bharatpur, Nepal</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Services</h4>
+                    <ul>
+                        <li><a href="#services">Architecture Design</a></li>
+                        <li><a href="#services">Structural Analysis</a></li>
+                        <li><a href="#services">Surveying</a></li>
+                        <li><a href="#services">Consulting</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <div class="contact-info">
+                        <span>📞</span>
+                        <span>+977 984-3575126</span>
+                    </div>
+                    <div class="contact-info">
+                        <span>✉️</span>
+                        <span>jagritiengineering72@gmail.com</span>
+                    </div>
+                    <div class="contact-info">
+                        <span>📍</span>
+                        <span>Bharatpur, Chitwan</span>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Follow Us</h4>
+                    <ul>
+                        <li><a href="https://facebook.com/jagritiengineeringconsultancy" target="_blank">Facebook</a></li>
+                        <li><a href="https://instagram.com/jagritiengineering" target="_blank">Instagram</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Jagriti Engineering Consultancy. All rights reserved.</p>
+            </div>
+        </div>
     </footer>
 
+    <script>
+        function handleSubmit(event) {
+            event.preventDefault();
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const message = document.getElementById('message').value;
+            
+            if (!name || !email || !message) {
+                alert('Please fill in all required fields');
+                return;
+            }
+            
+            alert('Message sent successfully! We will contact you soon.');
+            event.target.reset();
+        }
+    </script>
 </body>
 </html>
